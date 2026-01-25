@@ -1,6 +1,6 @@
 # convexity-niche-hypervolume
 
-# Niche hypervolumes are not necessarily convex
+# Convexity is the exception, not the rule, in realized ecological niches
 
 ## 1. Overview
 
