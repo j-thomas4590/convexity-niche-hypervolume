@@ -102,11 +102,18 @@ install.packages("TPD")  # if not available on CRAN, use devtools::install_githu
 * **Purpose:** Computes **bottleneck distances** between raw PH and PH from different hypervolume methods for synthetic datasets.
 * **Outputs:** `bottleneck_results` dataframe with distances per method and dimension (H0 and H1).
 
----
+### 4.6 `Bottlenecks_Acacia_Thinning.R` 
+
+* **Purpose:** Computes **bottleneck distances** between base simulation for 72 Acacia species and different data thinning settings (100,200,400).
+* **Outputs:** CSV files containing mean and standard deviation of bottleneck distances.
 
 
+### 4.7 `Bottlenecks_Acacia_Band.R` 
 
----
+* **Purpose:** Computes **bottleneck distances** between base simulations for 72 Acacia species and different data bandwidth settings (100,200,400).
+* **Outputs:** CSV files containing mean and standard deviation of bottleneck distances.
+
+
 
 
 
