@@ -54,9 +54,23 @@ bw_multipliers <- c(0.5, 1.5)
 # Optional cap on hv@RandomPoints (if pools are huge)
 pool_cap <- Inf  # e.g. 50000; Inf = no cap
 
-# Paths (EDIT)
-bio_path  <- "C:/Users/r02jt24/Desktop/WorldClim/BIO_2.5/wc2.1_2.5m_bio/"
-elev_path <- "C:/Users/r02jt24/Desktop/WorldClim/Elev_2.5/wc2.1_2.5m_elev/wc2.1_2.5m_elev.tif"
+# WorldClim paths relative to the project working directory.
+# Use the original layout if present, otherwise the nested download layout.
+bio_path <- file.path("data", "worldclim", "bio")
+if (!length(list.files(bio_path, pattern = "\\.tif$"))) {
+  bio_path <- file.path("data", "worldclim", "bio_2.5m", "climate", "wc2.1_2.5m")
+}
+elev_path <- file.path("data", "worldclim", "elev", "elevation.tif")
+if (!file.exists(elev_path)) {
+  elev_candidates <- list.files(file.path("data", "worldclim"),
+    pattern = "^(elevation|wc2\\.1_2\\.5m_elev)\\.tif$",
+    recursive = TRUE, full.names = TRUE, ignore.case = TRUE)
+  if (length(elev_candidates) != 1L) {
+    stop("Expected one elevation raster under data/worldclim/; found ",
+         length(elev_candidates), ". Check the WorldClim paths.")
+  }
+  elev_path <- elev_candidates[[1]]
+}
 
 # Outputs
 baseline_rds <- paste0("baseline_diagrams_bw1_n", baseline_n, ".rds")
