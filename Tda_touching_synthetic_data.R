@@ -6,6 +6,9 @@ library(cowplot)
 library(viridis)
 library(purrr)
 
+# Run Comparing_hypervolumes_synthetic_data.R first.
+all_points <- readRDS("synthetic_all_points.rds")
+
 set.seed(123)
 
 # ---- 0. Hypervolume colors ----
