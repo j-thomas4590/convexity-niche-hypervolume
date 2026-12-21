@@ -3,12 +3,20 @@
 # --------------------------------------------------------------
 
 library(ggplot2)
+library(hypervolume)  # load the class used by the saved hypervolumes
 library(dplyr)
 library(purrr)
 library(tidyr)
 library(viridis)
 library(cowplot)
 library(patchwork)
+
+# Objects saved by Tda_convex_test_Acacia.R
+acacia_plot_objects <- readRDS("acacia_plot_objects.rds")
+pca_scores_list <- acacia_plot_objects$pca_scores_list
+hv_list <- acacia_plot_objects$hv_list
+PH_list_occ <- acacia_plot_objects$PH_list_occ
+PH_list_hv <- acacia_plot_objects$PH_list_hv
 
 # --------------------------------------------------------------
 # Helper functions
