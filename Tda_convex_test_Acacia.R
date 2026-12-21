@@ -18,12 +18,26 @@ data(acacia_pinus)
 acacia_occ <- acacia_pinus[grep("^Acacia", acacia_pinus$species), ]
 
 # --- Load environmental layers ---
-bio_path <- "data/worldclim/bio/"
+# WorldClim paths relative to the project working directory.
+# Use the original layout if present, otherwise the nested download layout.
+bio_path <- file.path("data", "worldclim", "bio")
+if (!length(list.files(bio_path, pattern = "\\.tif$"))) {
+  bio_path <- file.path("data", "worldclim", "bio_2.5m", "climate", "wc2.1_2.5m")
+}
+elev_path <- file.path("data", "worldclim", "elev", "elevation.tif")
+if (!file.exists(elev_path)) {
+  elev_candidates <- list.files(file.path("data", "worldclim"),
+    pattern = "^(elevation|wc2\\.1_2\\.5m_elev)\\.tif$",
+    recursive = TRUE, full.names = TRUE, ignore.case = TRUE)
+  if (length(elev_candidates) != 1L) {
+    stop("Expected one elevation raster under data/worldclim/; found ",
+         length(elev_candidates), ". Check the WorldClim paths.")
+  }
+  elev_path <- elev_candidates[[1]]
+}
 bio_files <- list.files(bio_path, pattern = "\\.tif$", full.names = TRUE)
+if (length(bio_files) == 0) stop("No BIO .tif files found in bio_path: ", bio_path)
 bio_stack <- rast(bio_files)
-
-# elevation raster
-elev_path <- "data/worldclim/elev/elevation.tif"
 elev <- rast(elev_path)
 
 # combine
@@ -152,6 +166,11 @@ for (sp in names(pca_scores_list)) {
                            data.frame(species=sp,
                                       convex_tda_pca = !(has_H1 | has_H2)))
 }
+
+# Save the objects used by Acacia_full_plots.R in a separate session.
+saveRDS(list(pca_scores_list = pca_scores_list, hv_list = hv_list,
+             PH_list_occ = PH_list_occ, PH_list_hv = PH_list_hv),
+        "acacia_plot_objects.rds")
 
 # ------------------------------------------------------------------
 # 5. Combine results
