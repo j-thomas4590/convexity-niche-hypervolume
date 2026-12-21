@@ -141,6 +141,9 @@ for(name in names(datasets)) {
 }
 
 
+# Save point clouds for Tda_touching_synthetic_data.R.
+saveRDS(all_points, "synthetic_all_points.rds")
+
 # ---- 7. Combine into one data.frame with ordered factors ----
 all_points_df <- bind_rows(lapply(names(all_points), function(scenario) {
   bind_rows(lapply(names(all_points[[scenario]]), function(method) {
